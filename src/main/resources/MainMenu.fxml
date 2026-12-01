@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<AnchorPane fx:id="rootPane"
+            focusTraversable="true"
+            maxHeight="620.0"
+            maxWidth="760.0"
+            minHeight="620.0"
+            minWidth="760.0"
+            onKeyPressed="#onKeyPressed"
+            prefHeight="620.0"
+            prefWidth="760.0"
+            styleClass="root-pane"
+            xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.dkostin.tictactoe.controller.MainMenuController">
+    <children>
+        <StackPane prefHeight="620.0" prefWidth="760.0">
+            <children>
+                <VBox alignment="CENTER"
+                      maxHeight="-Infinity"
+                      maxWidth="400.0"
+                      prefWidth="400.0"
+                      spacing="22.0"
+                      style="-fx-padding: 36 34;"
+                      styleClass="surface-card">
+                    <children>
+                        <!-- Minimalist Brand Header -->
+                        <VBox alignment="CENTER" spacing="6.0">
+                            <children>
+                                <HBox alignment="CENTER"
+                                      maxWidth="-Infinity"
+                                      spacing="8.0"
+                                      style="-fx-background-color: #F1F5F9; -fx-background-radius: 999; -fx-padding: 5 14;">
+                                    <children>
+                                        <Label style="-fx-text-fill: #2563EB; -fx-font-size: 14px; -fx-font-weight: bold;" text="X" />
+                                        <Label style="-fx-text-fill: #94A3B8; -fx-font-size: 12px;" text="•" />
+                                        <Label style="-fx-text-fill: #E11D48; -fx-font-size: 14px; -fx-font-weight: bold;" text="O" />
+                                    </children>
+                                </HBox>
+                                <Label styleClass="title-main" text="Tic-Tac-Toe" />
+                                <Label styleClass="subtitle-muted" text="Clean strategy on classic &amp; expanded boards" />
+                            </children>
+                        </VBox>
+
+                        <!-- Primary Mode Launchers -->
+                        <VBox spacing="10.0">
+                            <children>
+                                <Button fx:id="playVsAiBtn"
+                                        focusTraversable="false"
+                                        maxWidth="Infinity"
+                                        onAction="#onPlayVsAi"
+                                        styleClass="btn-primary"
+                                        text="Play vs AI" />
+                                <Button fx:id="playVsHumanBtn"
+                                        focusTraversable="false"
+                                        maxWidth="Infinity"
+                                        onAction="#onPlayVsHuman"
+                                        styleClass="btn-secondary-large"
+                                        text="Play vs Human" />
+                            </children>
+                        </VBox>
+
+                        <!-- Read-Only Active Game Configuration Summary -->
+                        <VBox alignment="CENTER" spacing="4.0" styleClass="summary-box">
+                            <children>
+                                <Label style="-fx-text-fill: #94A3B8; -fx-font-size: 10px; -fx-font-weight: bold;"
+                                       text="CURRENT SETTINGS" />
+                                <Label fx:id="settingsSummaryPrimaryLabel"
+                                       style="-fx-text-fill: #334155; -fx-font-size: 12px; -fx-font-weight: bold;"
+                                       text="3x3 (3 in a row)  •  AI: Medium  •  Play as X" />
+                                <Label fx:id="settingsSummaryPlayersLabel"
+                                       style="-fx-text-fill: #64748B; -fx-font-size: 12px;"
+                                       text="Player 1  vs  Player 2" />
+                            </children>
+                        </VBox>
+
+                        <!-- Separate Settings Screen Trigger -->
+                        <Button fx:id="settingsBtn"
+                                focusTraversable="false"
+                                maxWidth="Infinity"
+                                onAction="#onOpenSettings"
+                                styleClass="btn-subtle"
+                                text="Settings" />
+                    </children>
+                </VBox>
+            </children>
+        </StackPane>
+    </children>
+</AnchorPane>

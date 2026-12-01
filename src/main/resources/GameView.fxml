@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<AnchorPane fx:id="rootPane"
+            focusTraversable="true"
+            maxHeight="620.0"
+            maxWidth="760.0"
+            minHeight="620.0"
+            minWidth="760.0"
+            onKeyPressed="#onKeyPressed"
+            prefHeight="620.0"
+            prefWidth="760.0"
+            styleClass="root-pane"
+            xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.dkostin.tictactoe.controller.GameController">
+    <children>
+        <VBox alignment="TOP_CENTER"
+              layoutX="40.0"
+              layoutY="18.0"
+              prefHeight="584.0"
+              prefWidth="680.0"
+              spacing="12.0">
+            <children>
+                <!-- Minimalist Top Action Bar -->
+                <HBox alignment="CENTER_LEFT" spacing="8.0">
+                    <children>
+                        <Button fx:id="menuBtn"
+                                focusTraversable="false"
+                                onAction="#onBackToMenu"
+                                styleClass="btn-subtle"
+                                text="← Menu" />
+                        <Label fx:id="matchInfoLabel"
+                               alignment="CENTER"
+                               maxWidth="Infinity"
+                               style="-fx-text-fill: #64748B; -fx-font-size: 12px; -fx-font-weight: bold;"
+                               text="3x3 (3-to-Win)  •  vs Medium AI"
+                               HBox.hgrow="ALWAYS" />
+                        <Button fx:id="undoBtn"
+                                focusTraversable="false"
+                                onAction="#onUndo"
+                                styleClass="btn-subtle"
+                                text="Undo" />
+                        <Button fx:id="redoBtn"
+                                focusTraversable="false"
+                                onAction="#onRedo"
+                                styleClass="btn-subtle"
+                                text="Redo" />
+                        <Button fx:id="newRoundBtn"
+                                focusTraversable="false"
+                                onAction="#onNewRound"
+                                style="-fx-padding: 6 14; -fx-font-size: 12px;"
+                                styleClass="btn-primary"
+                                text="New Round" />
+                    </children>
+                </HBox>
+
+                <!-- Minimalist Score & Turn Strip -->
+                <HBox alignment="CENTER" spacing="16.0">
+                    <children>
+                        <HBox fx:id="playerXPill"
+                              alignment="CENTER_LEFT"
+                              prefWidth="195.0"
+                              spacing="10.0"
+                              styleClass="score-pill-active-x">
+                            <children>
+                                <Label style="-fx-text-fill: #2563EB; -fx-font-size: 15px; -fx-font-weight: bold;" text="X" />
+                                <Label fx:id="playerXNameLabel"
+                                       maxWidth="Infinity"
+                                       style="-fx-text-fill: #0F172A; -fx-font-size: 13px; -fx-font-weight: bold;"
+                                       text="Player 1"
+                                       HBox.hgrow="ALWAYS" />
+                                <Label fx:id="playerXScoreLabel"
+                                       style="-fx-text-fill: #475569; -fx-font-size: 13px; -fx-font-weight: bold;"
+                                       text="0" />
+                            </children>
+                        </HBox>
+
+                        <VBox alignment="CENTER" prefWidth="220.0" spacing="2.0">
+                            <children>
+                                <Label fx:id="statusBannerLabel"
+                                       alignment="CENTER"
+                                       style="-fx-text-fill: #0F172A; -fx-font-size: 15px; -fx-font-weight: bold;"
+                                       text="Player 1's Turn" />
+                                <Label fx:id="drawsLabel"
+                                       alignment="CENTER"
+                                       style="-fx-text-fill: #94A3B8; -fx-font-size: 11px;"
+                                       text="Draws: 0" />
+                            </children>
+                        </VBox>
+
+                        <HBox fx:id="playerOPill"
+                              alignment="CENTER_LEFT"
+                              prefWidth="195.0"
+                              spacing="10.0"
+                              styleClass="score-pill">
+                            <children>
+                                <Label style="-fx-text-fill: #E11D48; -fx-font-size: 15px; -fx-font-weight: bold;" text="O" />
+                                <Label fx:id="playerONameLabel"
+                                       maxWidth="Infinity"
+                                       style="-fx-text-fill: #0F172A; -fx-font-size: 13px; -fx-font-weight: bold;"
+                                       text="Minimax AI"
+                                       HBox.hgrow="ALWAYS" />
+                                <Label fx:id="playerOScoreLabel"
+                                       style="-fx-text-fill: #475569; -fx-font-size: 13px; -fx-font-weight: bold;"
+                                       text="0" />
+                            </children>
+                        </HBox>
+                    </children>
+                </HBox>
+
+                <!-- Centered Spacious Board Frame -->
+                <StackPane fx:id="playfieldContainer"
+                           maxHeight="456.0"
+                           maxWidth="456.0"
+                           minHeight="456.0"
+                           minWidth="456.0"
+                           prefHeight="456.0"
+                           prefWidth="456.0"
+                           styleClass="board-frame">
+                    <children>
+                        <StackPane fx:id="boardCanvasStack" alignment="CENTER">
+                            <children>
+                                <GridPane fx:id="boardGrid" alignment="CENTER" />
+                                <Pane fx:id="winOverlayPane" mouseTransparent="true" />
+                            </children>
+                        </StackPane>
+                    </children>
+                </StackPane>
+            </children>
+        </VBox>
+    </children>
+</AnchorPane>

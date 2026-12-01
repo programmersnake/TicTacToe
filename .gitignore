@@ -1,2 +1,36 @@
-/.idea/
-/target/
+# Build outputs
+target/
+out/
+build/
+dist/
+
+# IntelliJ IDEA
+.idea/
+*.iws
+*.iml
+*.ipr
+
+# Eclipse / STS
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+
+# NetBeans
+/nbproject/private/
+/nbbuild/
+/nbdist/
+/.nb-gradle/
+
+# VS Code
+.vscode/
+
+# macOS / OS
+.DS_Store
+Thumbs.db
+
+# Local tooling
+/.project_cartographer/
