@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<AnchorPane fx:id="rootPane"
+            focusTraversable="true"
+            maxHeight="620.0"
+            maxWidth="760.0"
+            minHeight="620.0"
+            minWidth="760.0"
+            onKeyPressed="#onKeyPressed"
+            prefHeight="620.0"
+            prefWidth="760.0"
+            styleClass="root-pane"
+            xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.dkostin.tictactoe.controller.SettingsController">
+    <children>
+        <VBox layoutX="100.0"
+              layoutY="34.0"
+              prefHeight="552.0"
+              prefWidth="560.0"
+              spacing="16.0"
+              style="-fx-padding: 26 30;"
+              styleClass="surface-card">
+            <children>
+                <!-- Header -->
+                <HBox alignment="CENTER_LEFT" spacing="12.0">
+                    <children>
+                        <Label styleClass="title-page" text="Settings" />
+                        <Region HBox.hgrow="ALWAYS" />
+                        <Button focusTraversable="false"
+                                onAction="#onResetDefaults"
+                                styleClass="btn-subtle"
+                                text="Reset Defaults" />
+                    </children>
+                </HBox>
+
+                <!-- Board & Win Rule -->
+                <VBox spacing="8.0">
+                    <children>
+                        <Label styleClass="section-label" text="BOARD &amp; WIN CONDITION" />
+                        <ComboBox fx:id="presetComboBox"
+                                  focusTraversable="false"
+                                  maxWidth="Infinity"
+                                  onAction="#onPresetSelected"
+                                  styleClass="combo-light" />
+                        <HBox alignment="CENTER_LEFT" spacing="24.0">
+                            <children>
+                                <HBox alignment="CENTER_LEFT" spacing="10.0">
+                                    <children>
+                                        <Label styleClass="field-label" text="Grid Size" />
+                                        <Button focusTraversable="false" onAction="#onDecreaseBoardSize" styleClass="btn-subtle" text="-" />
+                                        <Label fx:id="boardSizeValueLabel"
+                                               alignment="CENTER"
+                                               prefWidth="46.0"
+                                               style="-fx-text-fill: #0F172A; -fx-font-size: 14px; -fx-font-weight: bold;"
+                                               text="3x3" />
+                                        <Button focusTraversable="false" onAction="#onIncreaseBoardSize" styleClass="btn-subtle" text="+" />
+                                    </children>
+                                </HBox>
+                                <HBox alignment="CENTER_LEFT" spacing="10.0">
+                                    <children>
+                                        <Label styleClass="field-label" text="Win Length" />
+                                        <Button focusTraversable="false" onAction="#onDecreaseWinLength" styleClass="btn-subtle" text="-" />
+                                        <Label fx:id="winLengthValueLabel"
+                                               alignment="CENTER"
+                                               prefWidth="32.0"
+                                               style="-fx-text-fill: #2563EB; -fx-font-size: 14px; -fx-font-weight: bold;"
+                                               text="3" />
+                                        <Button focusTraversable="false" onAction="#onIncreaseWinLength" styleClass="btn-subtle" text="+" />
+                                    </children>
+                                </HBox>
+                            </children>
+                        </HBox>
+                    </children>
+                </VBox>
+
+                <!-- AI Difficulty & Side -->
+                <VBox spacing="8.0">
+                    <children>
+                        <Label styleClass="section-label" text="AI OPPONENT" />
+                        <HBox spacing="8.0">
+                            <children>
+                                <Button fx:id="diffEasyBtn" focusTraversable="false" maxWidth="Infinity" onAction="#onSelectEasy" styleClass="seg-btn" text="Easy" HBox.hgrow="ALWAYS" />
+                                <Button fx:id="diffMediumBtn" focusTraversable="false" maxWidth="Infinity" onAction="#onSelectMedium" styleClass="seg-btn-active" text="Medium" HBox.hgrow="ALWAYS" />
+                                <Button fx:id="diffHardBtn" focusTraversable="false" maxWidth="Infinity" onAction="#onSelectHard" styleClass="seg-btn" text="Hard" HBox.hgrow="ALWAYS" />
+                                <Button fx:id="diffUnbeatableBtn" focusTraversable="false" maxWidth="Infinity" onAction="#onSelectUnbeatable" styleClass="seg-btn" text="Unbeatable" HBox.hgrow="ALWAYS" />
+                            </children>
+                        </HBox>
+                        <Label fx:id="difficultyDescLabel"
+                               styleClass="subtitle-muted"
+                               style="-fx-font-size: 12px;"
+                               text="Medium — blocks threats with 2-ply lookahead" />
+                        <HBox spacing="8.0">
+                            <children>
+                                <Button fx:id="sideXBtn" focusTraversable="false" maxWidth="Infinity" onAction="#onSelectSideX" styleClass="seg-btn-active" text="Play as X (First)" HBox.hgrow="ALWAYS" />
+                                <Button fx:id="sideOBtn" focusTraversable="false" maxWidth="Infinity" onAction="#onSelectSideO" styleClass="seg-btn" text="Play as O (Second)" HBox.hgrow="ALWAYS" />
+                            </children>
+                        </HBox>
+                    </children>
+                </VBox>
+
+                <!-- Player Names & Audio -->
+                <VBox spacing="8.0">
+                    <children>
+                        <Label styleClass="section-label" text="PLAYERS &amp; AUDIO" />
+                        <HBox spacing="14.0">
+                            <children>
+                                <VBox spacing="4.0" HBox.hgrow="ALWAYS">
+                                    <children>
+                                        <Label styleClass="field-label" text="Player 1 (X)" />
+                                        <TextField fx:id="player1NameField" promptText="Player 1" styleClass="text-input-light" />
+                                    </children>
+                                </VBox>
+                                <VBox spacing="4.0" HBox.hgrow="ALWAYS">
+                                    <children>
+                                        <Label styleClass="field-label" text="Player 2 (O)" />
+                                        <TextField fx:id="player2NameField" promptText="Player 2" styleClass="text-input-light" />
+                                    </children>
+                                </VBox>
+                            </children>
+                        </HBox>
+                        <HBox alignment="CENTER_LEFT" spacing="12.0">
+                            <children>
+                                <Label styleClass="field-label" text="Sound Effects" />
+                                <Region HBox.hgrow="ALWAYS" />
+                                <Button fx:id="soundToggleBtn" focusTraversable="false" onAction="#onToggleSound" styleClass="seg-btn-active" text="On" />
+                            </children>
+                        </HBox>
+                    </children>
+                </VBox>
+
+                <Region VBox.vgrow="ALWAYS" />
+
+                <!-- Footer Actions -->
+                <HBox alignment="CENTER_RIGHT" spacing="10.0">
+                    <children>
+                        <Button focusTraversable="false" onAction="#onCancel" styleClass="btn-subtle" text="Cancel" />
+                        <Button fx:id="saveBtn" focusTraversable="false" onAction="#onSaveAndBack" styleClass="btn-primary" style="-fx-padding: 8 20;" text="Save &amp; Back" />
+                    </children>
+                </HBox>
+            </children>
+        </VBox>
+    </children>
+</AnchorPane>

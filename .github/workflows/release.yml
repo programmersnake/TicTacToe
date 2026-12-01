@@ -1,0 +1,135 @@
+name: Release Portable Apps
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Release version (e.g. 1.0.0)'
+        required: false
+        default: '1.0.0'
+
+permissions:
+  contents: write
+
+jobs:
+  verify:
+    name: Verify Test Suite (JDK 25)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 25
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '25'
+          cache: 'maven'
+
+      - name: Run full JUnit 5 test suite
+        run: mvn -B clean test
+
+  build-and-package:
+    name: Build Portable App on ${{ matrix.os }}
+    needs: verify
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            artifact_name: TicTacToe-Windows
+          - os: macos-latest
+            artifact_name: TicTacToe-macOS
+          - os: ubuntu-latest
+            artifact_name: TicTacToe-Linux
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 25
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '25'
+          cache: 'maven'
+
+      - name: Resolve Release Version
+        id: version
+        shell: bash
+        run: |
+          if [[ -n "${{ github.event.inputs.version }}" ]]; then
+            RAW="${{ github.event.inputs.version }}"
+          elif [[ "${GITHUB_REF}" == refs/tags/* ]]; then
+            RAW="${GITHUB_REF_NAME}"
+          else
+            RAW="$(mvn help:evaluate -Dexpression=project.version -q -DforceStdout)"
+          fi
+          CLEAN="$(echo "${RAW#v}" | sed -E 's/-.*$//')"
+          if [[ "${CLEAN}" =~ ^[0-9]+$ ]]; then
+            CLEAN="${CLEAN}.0.0"
+          elif [[ "${CLEAN}" =~ ^[0-9]+\.[0-9]+$ ]]; then
+            CLEAN="${CLEAN}.0"
+          fi
+          echo "app_version=${CLEAN}" >> "${GITHUB_OUTPUT}"
+
+      - name: Build Portable App Archive (macOS / Linux)
+        if: runner.os != 'Windows'
+        run: ./scripts/package-native.sh "${{ steps.version.outputs.app_version }}"
+
+      - name: Build Portable App Archive (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: ./scripts/package-native.ps1 -AppVersion "${{ steps.version.outputs.app_version }}"
+
+      - name: Smoke-check portable bundle & zip artifact
+        shell: bash
+        run: |
+          set -euo pipefail
+          VER="${{ steps.version.outputs.app_version }}"
+          case "${RUNNER_OS}" in
+            Windows)
+              Launcher="target/dist/TicTacToe-Windows/TicTacToe.exe"
+              ZipFile="target/dist/TicTacToe-Windows-${VER}.zip"
+              ;;
+            macOS)
+              Launcher="target/dist/TicTacToe-macOS.app/Contents/MacOS/TicTacToe"
+              ZipFile="target/dist/TicTacToe-macOS-${VER}.zip"
+              ;;
+            *)
+              Launcher="target/dist/TicTacToe-Linux/bin/TicTacToe"
+              ZipFile="target/dist/TicTacToe-Linux-${VER}.zip"
+              ;;
+          esac
+          test -f "${Launcher}"
+          test -s "${ZipFile}"
+          ls -lh "${ZipFile}"
+
+      - name: Upload workflow zip artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.artifact_name }}
+          path: target/dist/*.zip
+          if-no-files-found: error
+
+  publish:
+    name: Publish GitHub Release
+    needs: build-and-package
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download all portable zip archives
+        uses: actions/download-artifact@v4
+        with:
+          path: release-assets
+          merge-multiple: true
+
+      - name: Create GitHub Release & attach portable .zip apps
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          files: release-assets/*.zip
